@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2f; /* Changed to white */
+  color: #333; /* Adjust text color for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white; /* Semi-transparent white for glass effect */
+  backdrop-filter: blur(10px); /* Glassy effect */
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 90%;
+  border: none;
+  border-radius: 5px;
+}
+
+input {
+  background: #f2f2f2;
+  color: #333;
+}
+
+button {
+  background: #00aaff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0088cc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+img {
+  border-radius: 5px;
+}
+
+a {
+  color: #00aaff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.3); /* Glassy background */
+  padding: 5px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s ease;
+}
+
+a:hover {
+  background: rgba(0, 170, 255, 0.3);
+  text-decoration: underline;
+}
+
+.flash p {
+  background: crimson;
+  padding: 5px;
+  border-radius: 5px;
+  color: white;
+}
+
+  </style>
+
+</head>
+<body>
+  <div class="container">
+  <h2>Welcome, {{ session['admin'] }}</h2>
+    <a href="{{ url_for('add_user') }}">➕ Add User</a>
+    <a href="{{ url_for('users') }}">👥 Manage Users</a>
+    <a href="/all_preview">👥 Sketch Selection</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+<br><br>
+    <h2>User Management</h2>
+    <table>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Profile Pic</th><th>Action</th>
+      </tr>
+      {% for user in users %}
+      <tr>
+        <td>{{ user['id'] }}</td>
+        <td>{{ user['name'] }}</td>
+        <td>{{ user['email'] }}</td>
+        <td>{{ user['phone'] }}</td>
+        <td>
+          {% if user['profile_pic'] %}
+            <img src="{{ url_for('static', filename='uploads/' + user['profile_pic']) }}" width="50">
+          {% else %}
+            No Image
+          {% endif %}
+        </td>
+        <td><a href="{{ url_for('delete_user', id=user['id']) }}" onclick="return confirmDelete()">❌ Delete</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('dashboard') }}">⬅ Back</a>
+  </div>
+</body>
+</html>

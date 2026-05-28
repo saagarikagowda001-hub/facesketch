@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result Preview</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2f; /* Changed to white */
+  color: #333; /* Adjust text color for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white; /* Semi-transparent white for glass effect */
+  backdrop-filter: blur(10px); /* Glassy effect */
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 90%;
+  border: none;
+  border-radius: 5px;
+}
+
+input {
+  background: #f2f2f2;
+  color: #333;
+}
+
+button {
+  background: #00aaff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0088cc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+img {
+  border-radius: 5px;
+}
+
+a {
+  color: #00aaff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.3); /* Glassy background */
+  padding: 5px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s ease;
+}
+
+a:hover {
+  background: rgba(0, 170, 255, 0.3);
+  text-decoration: underline;
+}
+
+.flash p {
+  background: crimson;
+  padding: 5px;
+  border-radius: 5px;
+  color: white;
+}
+
+  </style>
+
+  <style>
+  
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e1e2f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: white;
+    }
+    .results-container {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding: 15px;
+      transition: transform 0.2s ease-in-out;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      max-width: 250px;
+      max-height: 250px;
+      border-radius: 12px;
+      display: block;
+      margin: auto;
+    }
+    .info-line {
+      font-size: 20px;
+      font-weight: 600;
+      color: #444;
+      background: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+   <style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2f; /* Changed to white */
+  color: #333; /* Adjust text color for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white; /* Semi-transparent white for glass effect */
+  backdrop-filter: blur(10px); /* Glassy effect */
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 90%;
+  border: none;
+  border-radius: 5px;
+}
+
+input {
+  background: #f2f2f2;
+  color: #333;
+}
+
+button {
+  background: #00aaff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0088cc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+img {
+  border-radius: 5px;
+}
+
+a {
+  color: #00aaff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.3); /* Glassy background */
+  padding: 5px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s ease;
+}
+
+a:hover {
+  background: rgba(0, 170, 255, 0.3);
+  text-decoration: underline;
+}
+
+.flash p {
+  background: crimson;
+  padding: 5px;
+  border-radius: 5px;
+  color: white;
+}
+
+  </style>
+
+</head>
+<body>
+  <h2>Result Preview</h2>
+  <div class="results-container">
+    <div class="card">
+    <img src="/static/face_composite.png" alt="Result Image 1">
+    </div>
+    <div class="card">
+
+    <img src="/static/registered/{{reg_file1}}" alt="Result Image 2">
+    </div>
+  </div>
+  <p class="info-line">Similarity : {{ sims }}</p>
+  
+  
+  <p class="info-line"><a href='/all_preview'>Back to Sketch</a></p>
+      <h2>User Management</h2>
+    <table style="color:white;">
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Profile Pic</th>
+      </tr>
+      {% for user in users %}
+      <tr>
+        <td>{{ user['id'] }}</td>
+        <td>{{ user['name'] }}</td>
+        <td>{{ user['email'] }}</td>
+        <td>{{ user['phone'] }}</td>
+        <td>
+          {% if user['profile_pic'] %}
+            <img src="{{ url_for('static', filename='uploads/' + user['profile_pic']) }}" width="50">
+          {% else %}
+            No Image
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('dashboard') }}">⬅ Back</a>
+</body>
+</html>

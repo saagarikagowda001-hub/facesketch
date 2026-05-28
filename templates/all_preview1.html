@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Users Image Preview</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2f; /* Changed to white */
+  color: #333; /* Adjust text color for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white; /* Semi-transparent white for glass effect */
+  backdrop-filter: blur(10px); /* Glassy effect */
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 90%;
+  border: none;
+  border-radius: 5px;
+}
+
+input {
+  background: #f2f2f2;
+  color: #333;
+}
+
+button {
+  background: #00aaff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0088cc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+img {
+  border-radius: 5px;
+}
+
+a {
+  color: #00aaff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.3); /* Glassy background */
+  padding: 5px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s ease;
+}
+
+a:hover {
+  background: rgba(0, 170, 255, 0.3);
+  text-decoration: underline;
+}
+
+.flash p {
+  background: crimson;
+  padding: 5px;
+  border-radius: 5px;
+  color: white;
+}
+
+  </style>
+
+  <style>
+    .category {
+      margin-bottom: 30px;
+    }
+    .category h3 {
+      margin-bottom: 10px;
+      color: #333;
+      border-bottom: 2px solid #00aaff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 10px;
+    }
+    .grid label {
+      display: block;
+      cursor: pointer;
+      position: relative;
+    }
+    .grid img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+    .grid img:hover {
+      transform: scale(1.05);
+    }
+    .grid input[type="checkbox"] {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      transform: scale(1.5);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+    <h2>Welcome, {{ session['admin'] }}</h2>
+    <a href="{{ url_for('add_user') }}">➕ Add User</a>
+    <a href="{{ url_for('users') }}">👥 Manage Users</a>
+    <a href="/all_preview">👥 Sketch Selection</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+<br><br>  
+  <h2>All Users Image Preview</h2>
+
+    <form action="/all_preview" method="post">
+      {% for category, imgs in categorized_images.items() %}
+      <div class="category">
+        <h3>{{ category | capitalize }}</h3>
+        <div class="grid">
+          {% for img in imgs %}
+          <label>
+            <input type="checkbox" name="selected_images" value="{{ '/' + img }}">
+            <img src="{{ '/' + img }}" alt="{{ category }}">
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      <br>
+      <button type="submit">Submit Selection</button>
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for category, message in messages %}
+            <p class="{{category}}">{{message}}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>

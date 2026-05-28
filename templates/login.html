@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2f; /* Changed to white */
+  color: #333; /* Adjust text color for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: white; /* Semi-transparent white for glass effect */
+  backdrop-filter: blur(10px); /* Glassy effect */
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+input, button {
+  padding: 10px;
+  margin: 8px;
+  width: 90%;
+  border: none;
+  border-radius: 5px;
+}
+
+input {
+  background: #f2f2f2;
+  color: #333;
+}
+
+button {
+  background: #00aaff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0088cc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+img {
+  border-radius: 5px;
+}
+
+a {
+  color: #00aaff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.3); /* Glassy background */
+  padding: 5px 10px;
+  border-radius: 6px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s ease;
+}
+
+a:hover {
+  background: rgba(0, 170, 255, 0.3);
+  text-decoration: underline;
+}
+
+.flash p {
+  background: crimson;
+  padding: 5px;
+  border-radius: 5px;
+  color: white;
+}
+
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Login</h2>
+    <form method="post">
+      <input type="text" name="username" placeholder="Username" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <input type="text" name="otp" placeholder="OTP" required><br>
+      <button type="submit">Login</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash">
+          {% for category, message in messages %}
+            <p class="{{category}}">{{message}}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+</body>
+</html>

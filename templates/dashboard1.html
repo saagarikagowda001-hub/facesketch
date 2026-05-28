@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThirdEye - Dashboard</title>
+<Style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: url("https://img.freepik.com/free-photo/crime-scene-tape-background_23-2147828385.jpg") no-repeat center center/cover;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 900px;
+}
+
+.left-panel, .right-panel {
+  flex: 1;
+  padding: 30px;
+}
+
+.left-panel {
+  border-right: 1px solid #444;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.logo h1 {
+  font-size: 28px;
+}
+
+.right-panel h2 {
+  margin-bottom: 10px;
+}
+
+.right-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+}
+
+button {
+  background: #4f8cff;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #366cd6;
+}
+
+.note {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.dashboard {
+  background: rgba(0,0,0,0.8);
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  width: 600px;
+}
+
+.dashboard .logo {
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.dashboard p {
+  margin: 10px 0;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 12px;
+  width: 180px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-5px);
+}
+
+.card img {
+  margin-bottom: 10px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+</Style>
+
+</head>
+<body>
+  <div class="dashboard">
+    <div class="logo">
+      <img src="https://img.icons8.com/ios-filled/100/ffffff/visible.png" alt="eye">
+      <h1>THIRDEYE</h1>
+    </div>
+    <p>Select an option to move further with the process in this system</p>
+    <div class="options">
+      <div class="card" >
+        <a href="/all_preview"><img src="https://img.icons8.com/ios/100/ffffff/design.png" alt="create">
+        </a><p>Create a Sketch</p>
+      </div>
+      <div class="card" >
+        <a href="/dashboard"><img src="https://img.icons8.com/ios/100/ffffff/upload.png" alt="upload">
+        </a><p>Upload Sketch</p>
+      </div>
+    </div>
+    <p class="footer">@FACE SKEtCH</p>
+  </div>
+</body>
+</html>
